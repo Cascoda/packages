@@ -32,10 +32,6 @@ define Package/smcroute/description
 	SMCRoute is a command line tool to manipulate the multicast routes of the Linux kernel.
 endef
 
-define Package/smcroute/conffiles
-/etc/smcroute.conf
-endef
-
 CONFIGURE_ARGS += \
 	--without-libcap
 
@@ -45,8 +41,6 @@ define Package/smcroute/install
 	$(INSTALL_DIR) $(1)/etc/init.d/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/smcrouted $(1)/usr/sbin/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/smcroutectl $(1)/usr/bin/
-	$(INSTALL_CONF) $(PKG_BUILD_DIR)/smcroute.conf $(1)/etc
-	$(INSTALL_BIN) ./files/smcroute.init $(1)/etc/init.d/smcroute
 endef
 
 $(eval $(call BuildPackage,smcroute))
